@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+- Quit in the panel is a full-size button, and ⌘Q quits while the panel is open
+
 ## [1.0.0] - 2026-11-15
 
 ### Added

@@ -94,12 +94,16 @@ private struct DevicesPage: View {
             HStack {
                 Button("Edit Devices…", action: onSetup)
                     .disabled(handoff.isSwitching)
+                    .buttonStyle(.plain)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Spacer()
-                Button("Quit PairHop") { NSApplication.shared.terminate(nil) }
+                // A real button, so App Review finds it. ⌘Q quits while the panel is open.
+                Button("Quit") { NSApplication.shared.terminate(nil) }
+                    .keyboardShortcut("q", modifiers: .command)
+                    .controlSize(.large)
+                    .help("Quit PairHop (⌘Q)")
             }
-            .buttonStyle(.plain)
-            .font(.caption)
-            .foregroundStyle(.secondary)
         }
         .padding(MenuLayout.padding)
         .task { await model.refresh() }
